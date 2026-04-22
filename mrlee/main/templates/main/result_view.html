@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Search Results</title>
+</head>
+<body>
+<div class="search-output">
+  <label for="search-results-area" class="search-output__label">
+    Search results for: {{ query }}
+  </label><br>
+
+  <textarea
+    id="search-results-area"
+    class="search-output__field"
+    rows="30"
+    cols="100"
+    readonly
+    placeholder="Kết quả sẽ hiển thị tại đây..."
+  >
+      {% for item in results %}
+        {{ item.username }}
+        {{ item.password }}
+        ------------------
+      {% empty %}
+         No results
+      {% endfor %}
+
+  </textarea><br>
+
+  <button type="button" class="btn-copy" onclick="copyResults()">Download result file</button>
+</div>
+</body>
+</html>

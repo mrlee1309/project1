@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Blass4 | Data Upload</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #0f172a; color: white; display: flex; justify-content: center; padding-top: 50px; }
+        .upload-card { background: #1e293b; padding: 40px; border-radius: 12px; width: 500px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); text-align: center; }
+        .file-input-wrapper { border: 2px dashed #38bdf8; padding: 30px; margin: 20px 0; border-radius: 8px; cursor: pointer; }
+        input[type="file"] { margin-bottom: 20px; color: #94a3b8; }
+        .btn-upload { background: #38bdf8; color: #0f172a; border: none; padding: 12px 30px; border-radius: 5px; font-weight: bold; cursor: pointer; width: 100%; font-size: 16px; }
+        .btn-upload:hover { background: #0ea5e9; }
+        .format-hint { font-size: 0.85rem; color: #64748b; margin-top: 10px; }
+    </style>
+</head>
+<body>
+
+<div class="upload-card">
+    <h2 style="color: #38bdf8;">Blass4 Cyber Security</h2>
+    <p>Secure Data Ingestion System</p>
+
+    <form action="/upload" method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <span>{{ error }}</span>
+        <div class="file-input-wrapper">
+            <input type="file" name="file" accept=".csv, .json, .txt, .xlsx" required>
+            <div class="format-hint">Allowed formats: CSV, JSON, TXT, XLSX</div>
+        </div>
+        <button type="submit" class="btn-upload">UPLOAD TO DATABASE</button>
+    </form>
+</div>
+
+</body>
+</html>

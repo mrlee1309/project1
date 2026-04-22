@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+    <h1>Проверка работы!</h1>
+    {% for el in news %}
+    <h3>{{ el.title }}</h3>
+    <p>{{ el.anons }}</p>
+    <p>{{ el.full_text }}</p>
+    <p>{{ el.date }}</p>
+    {% endfor %}
+</body>
+</html>

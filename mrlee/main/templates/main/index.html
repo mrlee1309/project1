@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blass4 - An Ninh Mạng</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        
+        body { display: flex; height: 100vh; background-color: #f4f7f6; }
+
+        /* Sidebar bên trái */
+        .sidebar {
+            width: 250px;
+            background-color: #1a1a2e;
+            color: white;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar h2 { margin-bottom: 30px; font-size: 24px; color: #00d2ff; }
+
+        .sidebar a {
+            color: white;
+            text-decoration: none;
+            padding: 12px 15px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+
+        .sidebar a:hover { background-color: #16213e; color: #00d2ff; }
+
+        /* Nội dung chính ở giữa */
+        .main-content {
+            flex-grow: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .intro-card {
+            max-width: 600px;
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .intro-card h1 { color: #1a1a2e; margin-bottom: 20px; font-size: 2.5rem; }
+        .intro-card p { line-height: 1.6; color: #555; font-size: 1.1rem; }
+    </style>
+</head>
+<body>
+
+    <!-- Menu bên trái -->
+    <nav class="sidebar">
+        <h2>Blass4</h2>
+        <a href="">Main Page</a>
+        <a href="search" class="menu-item">Search data</a>
+
+    </nav>
+
+    <!-- Nội dung ở giữa -->
+    <main class="main-content">
+        <div class="intro-card">
+            <h1>Welcome to Blass4!</h1>
+            <p>
+                <strong>Blass4</strong> is a pioneer in the field of cybersecurity.
+                We specialize in providing cutting-edge security solutions, helping businesses
+                protect their digital assets and address complex security challenges in the era of Industry 4.0.
+            </p>
+        </div>
+    </main>
+
+</body>
+</html>

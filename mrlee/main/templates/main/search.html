@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blass4 | Cyber Search</title>
+    <style>
+        :root {
+            --primary: #00d2ff;
+            --bg-dark: #0a0b10;
+            --card-bg: rgba(30, 41, 59, 0.7);
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(circle at center, #1e293b 0%, var(--bg-dark) 100%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+        }
+
+        .search-container {
+            width: 100%;
+            max-width: 900px;
+            padding: 40px;
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            letter-spacing: -1px;
+        }
+
+        h1 span { color: var(--primary); }
+
+        .search-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .input-group {
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            color: #94a3b8;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px 15px;
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            color: white;
+            outline: none;
+            transition: border 0.3s;
+        }
+
+        input:focus { border-color: var(--primary); }
+
+        .main-search-bar {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 10px;
+            color: white;
+            box-sizing: border-box;
+        }
+
+        .btn-search {
+            width: 100%;
+            padding: 15px;
+            background: var(--primary);
+            color: #0a0b10;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.3s;
+        }
+
+        .btn-search:hover {
+            background: #33e0ff;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+<form action="{% url 'search_results' %}" method = "get">
+    <div class="search-container">
+        <h1>BLASS<span>4</span> Intelligence</h1>
+
+        <!-- Main keyword input -->
+        <input type="text" class="main-search-bar" placeholder="Enter email to investigate..." name="q" value="{{ request.GET.q }}">
+
+        <div class="search-grid">
+            <!-- Time Filter -->
+            <div class="input-group">
+                <label>Time Range</label>
+                <input type="date">
+            </div>
+
+            <!-- Country Filter -->
+            <div class="input-group">
+                <label>Country Origin</label>
+                <select>
+                    <option value="">All Regions</option>
+                    <option value="vn">Vietnam</option>
+                    <option value="us">United States</option>
+                    <option value="cn">China</option>
+                </select>
+            </div>
+
+            <!-- Domain Filter -->
+            <div class="input-group">
+                <input class="form-check-input" type="checkbox" name="active_only" id="checkFilter">
+                <label class="form-check-label" for="checkFilter">Search for domain</label>
+            </div>
+        </div>
+
+        <button class="btn-search" type="submit">INITIATE GLOBAL SEARCH</button>
+    </div>
+</form>
+</body>
+</html>
